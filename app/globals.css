@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  
+  --dict-primary: #0032A0;
+  --dict-secondary: #CE1126;
+  --dict-dark: #002266;
+  --dict-accent: #E6F0FF;
+  --dict-light: #f8fafc;
+  --dict-card-bg: rgba(255, 255, 255, 0.95);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-dict-primary: var(--dict-primary);
+  --color-dict-secondary: var(--dict-secondary);
+  --color-dict-dark: var(--dict-dark);
+  --color-dict-accent: var(--dict-accent);
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(0, 50, 160, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(206, 17, 38, 0.03) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 50, 160, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 50, 160, 0.4);
+}
+
+/* Custom styles for FullCalendar matching Figma design */
+.fc {
+  font-family: inherit;
+  --fc-border-color: #e2e8f0;
+  --fc-button-bg-color: transparent;
+  --fc-button-border-color: transparent;
+  --fc-button-hover-bg-color: #f1f5f9;
+  --fc-button-hover-border-color: transparent;
+  --fc-button-active-bg-color: #e2e8f0;
+  --fc-button-active-border-color: transparent;
+  --fc-today-bg-color: rgba(0, 50, 160, 0.05);
+}
+
+.fc .fc-toolbar-title {
+  font-size: 1.1rem !important;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.fc .fc-col-header-cell-cushion {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #64748b;
+  text-decoration: none !important;
+}
+
+.fc .fc-daygrid-day-number {
+  font-size: 0.85rem;
+  color: #334155;
+  padding: 4px 6px !important;
+  text-decoration: none !important;
+}
+
+.fc .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
+  color: var(--dict-primary);
+  font-weight: 700;
+}
+
+.fc-theme-standard td, .fc-theme-standard th {
+  border-color: #f1f5f9 !important;
+}
+
+.fc .fc-button-primary {
+  color: #475569 !important;
+  padding: 4px 8px !important;
+  font-size: 0.85rem !important;
+}
+
+.fc .fc-button-primary:focus {
+  box-shadow: none !important;
+}
+
+/* Custom Calendar highlight for events */
+.calendar-event-approved {
+  background-color: #10B981 !important;
+  border: none !important;
+  color: white !important;
+  border-radius: 4px !important;
+  padding: 2px 4px !important;
+  font-size: 0.75rem !important;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-event-pending {
+  background-color: #F59E0B !important;
+  border: none !important;
+  color: white !important;
+  border-radius: 4px !important;
+  padding: 2px 4px !important;
+  font-size: 0.75rem !important;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-event-ongoing {
+  background-color: #2563EB !important;
+  border: none !important;
+  color: white !important;
+  border-radius: 4px !important;
+  padding: 2px 4px !important;
+  font-size: 0.75rem !important;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

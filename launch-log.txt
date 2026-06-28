@@ -1,0 +1,3 @@
+Launch script output will be appended here.
+C:\Users\luthe\.gemini\antigravity-ide\scratch\dict-starlink-reservation\launch-log.txt
+

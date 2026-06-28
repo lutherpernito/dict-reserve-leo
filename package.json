@@ -1,0 +1,37 @@
+{
+  "name": "dict-starlink-reservation",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n \"user\",\"admin\" -c cyan,magenta \"npm run dev:user\" \"npm run dev:admin\"",
+    "dev:user": "cross-env NEXT_DIST_DIR=.next-user next dev -p 3000",
+    "dev:admin": "cross-env NEXT_DIST_DIR=.next-admin next dev -p 3001",
+    "build": "next build",
+    "start": "next start",
+    "start:user": "cross-env NEXT_DIST_DIR=.next-user next start -p 3000",
+    "start:admin": "cross-env NEXT_DIST_DIR=.next-admin next start -p 3001",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@fullcalendar/daygrid": "^6.1.20",
+    "@fullcalendar/interaction": "^6.1.20",
+    "@fullcalendar/react": "^6.1.20",
+    "@supabase/supabase-js": "^2.106.2",
+    "canvas-confetti": "^1.9.4",
+    "dotenv": "^17.4.2",
+    "framer-motion": "^12.40.0",
+    "lucide-react": "^1.17.0",
+    "mysql2": "^3.22.5",
+    "next": "16.2.7",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.7",
+    "tailwindcss": "^4"
+  }
+}

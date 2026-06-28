@@ -1,0 +1,300 @@
+{
+  "accounts": [
+    {
+      "id": 1,
+      "email": "admin@dict.gov.ph",
+      "password": "admin123",
+      "first_name": "Regional",
+      "last_name": "Admin",
+      "dob": "1990-01-01",
+      "department": "DICT Region IV-A",
+      "position": "Director",
+      "role": "Admin"
+    },
+    {
+      "id": 2,
+      "email": "provincial@dict.gov.ph",
+      "password": "user123",
+      "first_name": "Juan",
+      "last_name": "Dela Cruz",
+      "dob": "1995-05-05",
+      "department": "DICT Batangas Provincial",
+      "position": "Provincial Coordinator",
+      "role": "Provincial_User"
+    },
+    {
+      "id": 3,
+      "email": "luther@dict.gov.ph",
+      "password": "luther",
+      "first_name": "Luther",
+      "last_name": "Pernito",
+      "dob": "2004-05-24",
+      "department": "DICT Batangas",
+      "position": "IT",
+      "role": "Provincial_User"
+    }
+  ],
+  "units": [
+    {
+      "id": 1,
+      "serial_number": "STAR-LINK-4482-BAT",
+      "current_status": "Reserved",
+      "plan_start_date": "2025-01-15",
+      "plan_expiry_date": "2026-01-15"
+    },
+    {
+      "id": 2,
+      "serial_number": "STAR-LINK-5590-CAV",
+      "current_status": "Available",
+      "plan_start_date": "2026-01-01",
+      "plan_expiry_date": "2026-06-21"
+    },
+    {
+      "id": 3,
+      "serial_number": "STAR-LINK-1234-LAG",
+      "current_status": "Maintenance",
+      "plan_start_date": "2026-06-01",
+      "plan_expiry_date": "2027-06-01"
+    },
+    {
+      "id": 4,
+      "serial_number": "STAR-LINK-4481-BAT",
+      "current_status": "Reserved",
+      "plan_start_date": null,
+      "plan_expiry_date": null
+    },
+    {
+      "id": 5,
+      "serial_number": "STAR-LINK-4483-BAT",
+      "current_status": "Maintenance",
+      "plan_start_date": "2026-07-01",
+      "plan_expiry_date": "2026-07-24"
+    },
+    {
+      "id": 6,
+      "serial_number": "STAR-LINK-4482-BAT",
+      "current_status": "Available",
+      "plan_start_date": null,
+      "plan_expiry_date": null
+    },
+    {
+      "id": 7,
+      "serial_number": "STAR-LINK-0524-RIZ",
+      "current_status": "Reserved",
+      "plan_start_date": null,
+      "plan_expiry_date": null
+    },
+    {
+      "id": 8,
+      "serial_number": "STAR-LINK-0523-RIZ",
+      "current_status": "Reserved",
+      "plan_start_date": null,
+      "plan_expiry_date": null
+    },
+    {
+      "id": 9,
+      "serial_number": "STAR-LINK-0526-RIZ",
+      "current_status": "Reserved",
+      "plan_start_date": null,
+      "plan_expiry_date": null
+    }
+  ],
+  "staff": [
+    {
+      "id": 1,
+      "name": "Engr. Juan Dela Cruz",
+      "position": "IT Support Specialist",
+      "office": "Batangas",
+      "email": "juan.delacruz@dict.gov.ph",
+      "phone": "0917-123-4567"
+    },
+    {
+      "id": 2,
+      "name": "Maria Santos",
+      "position": "Network Administrator",
+      "office": "Cavite",
+      "email": "maria.santos@dict.gov.ph",
+      "phone": "0918-765-4321"
+    }
+  ],
+  "reservations": [
+    {
+      "id": 1,
+      "office_name": "Batangas",
+      "requestor": "John Doe",
+      "purpose": "Emergency communications test",
+      "location": "Batangas Pier",
+      "start_date": "2026-06-25",
+      "end_date": "2026-06-27",
+      "status": "Rejected",
+      "created_at": "2026-05-15T06:58:25.866Z",
+      "starlink_unit_id": null,
+      "starlink_unit_ids": null
+    },
+    {
+      "id": 2,
+      "office_name": "Cavite",
+      "requestor": "Juan Dela Cruz",
+      "purpose": "Disaster response training",
+      "location": "Tagaytay City Office",
+      "start_date": "2026-06-20",
+      "end_date": "2026-06-24",
+      "status": "Completed",
+      "starlink_unit_id": 2,
+      "starlink_unit_ids": null,
+      "created_at": "2026-07-20T06:58:25.866Z"
+    },
+    {
+      "id": 3,
+      "office_name": "Batangas",
+      "requestor": "Luther Pernito",
+      "purpose": "Digital Literacy Training  - Wifi (Units: STAR-LINK-4481-BAT)",
+      "location": "Batangas Capitol",
+      "start_date": "2026-06-29",
+      "end_date": "2026-07-01",
+      "status": "Completed",
+      "starlink_unit_ids": "4",
+      "created_at": "2026-06-22T08:28:02.898Z"
+    },
+    {
+      "id": 5,
+      "office_name": "Batangas",
+      "requestor": "Luther Pernito",
+      "purpose": "Test 123 - 123 (Units: STAR-LINK-4483-BAT)",
+      "location": "Batangas Capitol",
+      "start_date": "2026-06-29",
+      "end_date": "2026-07-01",
+      "status": "Completed",
+      "starlink_unit_ids": "5",
+      "created_at": "2026-06-22T08:38:17.659Z"
+    },
+    {
+      "id": 6,
+      "office_name": "Batangas",
+      "requestor": "Luther Pernito",
+      "purpose": "Test 123 - Wifi and Connectivity (Units: STAR-LINK-5590-CAV)",
+      "location": "Batangas Capitol",
+      "start_date": "2026-06-24",
+      "end_date": "2026-06-26",
+      "status": "Completed",
+      "starlink_unit_ids": "2",
+      "created_at": "2026-06-23T03:49:25.193Z"
+    },
+    {
+      "id": 7,
+      "office_name": "Batangas",
+      "requestor": "Maria Santos",
+      "purpose": "Disaster Relief Communications Setup - Disaster Response & Satellite Backhaul: \"Emergency communication deployment for mobile command vehicle following localized network outage. Providing satellite backhaul for first responders.\" (Units: STAR-LINK-0523-RIZ, STAR-LINK-0524-RIZ)",
+      "location": "Batangas Capitol",
+      "start_date": "2026-07-07",
+      "end_date": "2026-07-09",
+      "status": "Approved",
+      "starlink_unit_ids": "8,7",
+      "created_at": "2026-06-23T04:21:40.314Z"
+    },
+    {
+      "id": 8,
+      "office_name": "Cavite",
+      "requestor": "Juan Dela Cruz",
+      "purpose": "Geographical Field Mapping & Testing - Geographical Mapping & Field Survey: \"High-bandwidth data sync for remote GIS surveying team uploading 3D topological cloud datasets in real-time. (Units: STAR-LINK-0526-RIZ)",
+      "location": "Cavite Branch",
+      "start_date": "2026-07-20",
+      "end_date": "2026-07-24",
+      "status": "Approved",
+      "starlink_unit_ids": "9",
+      "created_at": "2026-06-23T04:23:25.790Z"
+    },
+    {
+      "id": 9,
+      "office_name": "Laguna",
+      "requestor": "Mark Aquino",
+      "purpose": "Emergency IT Backup Drill - Inter-Agency Coordination Drill: \"Establishing temporary secure Wi-Fi mesh network for the joint provincial security operations and tactical readiness assessment.\" (Units: STAR-LINK-4481-BAT, STAR-LINK-4482-BAT)",
+      "location": "Laguna Sub-Office",
+      "start_date": "2026-08-03",
+      "end_date": "2026-08-05",
+      "status": "Approved",
+      "starlink_unit_ids": "4,1",
+      "created_at": "2026-06-23T04:25:49.236Z"
+    },
+    {
+      "id": 10,
+      "office_name": "Batangas",
+      "requestor": "Luther Pernito",
+      "purpose": "October Drill - October disaster response exercise (Units: STAR-LINK-0523-RIZ)",
+      "location": "Batangas Port",
+      "start_date": "2026-10-01",
+      "end_date": "2026-10-10",
+      "status": "Approved",
+      "starlink_unit_ids": "8",
+      "created_at": "2026-06-23T04:42:36.346Z"
+    },
+    {
+      "id": 11,
+      "office_name": "Batangas",
+      "requestor": "Luther Pernito",
+      "purpose": "Mid-October Drill - Mid-October disaster response exercise (Units: STAR-LINK-0523-RIZ)",
+      "location": "Batangas Port",
+      "start_date": "2026-10-15",
+      "end_date": "2026-10-20",
+      "status": "Approved",
+      "starlink_unit_ids": "8",
+      "created_at": "2026-06-23T04:46:26.848Z"
+    },
+    {
+      "id": 12,
+      "office_name": "Batangas",
+      "requestor": "Engr. Yvan Atienza ",
+      "purpose": "Digital Literacy Training  - Wifi (Units: STAR-LINK-0526-RIZ, STAR-LINK-1234-LAG, STAR-LINK-4481-BAT)",
+      "location": "PAFES, Bolbok, Batangas City",
+      "start_date": "2026-07-06",
+      "end_date": "2026-07-10",
+      "status": "Pending",
+      "starlink_unit_ids": "9,3,4",
+      "created_at": "2026-06-24T03:39:34.068Z"
+    },
+    {
+      "id": 13,
+      "office_name": "Batangas",
+      "requestor": "Engr. Yvan Atienza ",
+      "purpose": "Digital Literacy Training  - 123 (Units: STAR-LINK-0523-RIZ)",
+      "location": "PAFES, Bolbok, Batangas City",
+      "start_date": "2026-06-29",
+      "end_date": "2026-07-02",
+      "status": "Pending",
+      "starlink_unit_ids": "8",
+      "created_at": "2026-06-28T13:49:59.854Z"
+    }
+  ],
+  "logs": [
+    {
+      "id": 1,
+      "type": "Time-In",
+      "device_condition": "Good Condition",
+      "timestamp": "2026-06-22T08:30:45.159Z"
+    },
+    {
+      "id": 2,
+      "type": "Time-In",
+      "device_condition": "Good Condition",
+      "timestamp": "2026-06-23T04:06:47.350Z"
+    },
+    {
+      "id": 3,
+      "type": "Time-In",
+      "device_condition": "Good Condition",
+      "timestamp": "2026-06-23T04:06:48.741Z"
+    },
+    {
+      "id": 4,
+      "type": "Time-In",
+      "device_condition": "Good Condition",
+      "timestamp": "2026-06-23T04:07:31.826Z"
+    },
+    {
+      "id": 5,
+      "type": "Time-In",
+      "device_condition": "Good Condition",
+      "timestamp": "2026-06-28T13:49:19.455Z"
+    }
+  ]
+}
