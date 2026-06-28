@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { LogOut, User, Shield } from 'lucide-react';
+import { getCurrentPortal } from '@/lib/routing';
 
 export default function Header() {
   const router = useRouter();
@@ -13,8 +14,8 @@ export default function Header() {
     // Check user session
     const loadSession = () => {
       try {
-        const port = window.location.port;
-  const tokenKey = port === '3000' ? 'dict-starlink-user-token' : 'dict-starlink-admin-token';
+        const currentPortal = getCurrentPortal();
+        const tokenKey = currentPortal === 'admin' ? 'dict-starlink-admin-token' : 'dict-starlink-user-token';
   const stored = localStorage.getItem(tokenKey);
   if (stored) {
     setUser(JSON.parse(stored));
@@ -34,8 +35,8 @@ export default function Header() {
   }, []);
 
   const handleLogout = () => {
-    const port = window.location.port;
-    const tokenKey = port === '3000' ? 'dict-starlink-user-token' : 'dict-starlink-admin-token';
+    const currentPortal = getCurrentPortal();
+    const tokenKey = currentPortal === 'admin' ? 'dict-starlink-admin-token' : 'dict-starlink-user-token';
     localStorage.removeItem(tokenKey);
     window.dispatchEvent(new Event('auth-changed'));
     router.push('/login');

@@ -36,6 +36,7 @@ import {
   Download
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { getCurrentPortal, redirectToPortal } from '@/lib/routing';
 
 const formatDate = (dateStr) => {
   if (!dateStr) return 'N/A';
@@ -193,18 +194,18 @@ export default function DashboardClient() {
   // Enforce auth check and load data
   useEffect(() => {
     try {
-      const port = window.location.port;
-      const tokenKey = port === '3000' ? 'dict-starlink-user-token' : 'dict-starlink-admin-token';
+      const currentPortal = getCurrentPortal();
+      const tokenKey = currentPortal === 'admin' ? 'dict-starlink-admin-token' : 'dict-starlink-user-token';
       const stored = localStorage.getItem(tokenKey);
       if (!stored) {
-        window.location.href = 'http://localhost:3001/login';
+        redirectToPortal('Admin', '/login');
         return;
       }
       
       const sessionUser = JSON.parse(stored);
-      // Only permit admins on port 3001
+      // Only permit admins on admin portal
       if (sessionUser.role !== 'Admin') {
-        window.location.href = 'http://localhost:3000/';
+        redirectToPortal('User');
         return;
       }
 
@@ -245,8 +246,8 @@ export default function DashboardClient() {
   };
 
   const handleLogout = () => {
-    const port = window.location.port;
-    const tokenKey = port === '3000' ? 'dict-starlink-user-token' : 'dict-starlink-admin-token';
+    const currentPortal = getCurrentPortal();
+    const tokenKey = currentPortal === 'admin' ? 'dict-starlink-admin-token' : 'dict-starlink-user-token';
     localStorage.removeItem(tokenKey);
     window.dispatchEvent(new Event('auth-changed'));
     window.location.href = '/login';
@@ -525,7 +526,7 @@ export default function DashboardClient() {
           <div className="flex items-center gap-3">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">System environment</span>
             <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded text-[10px] font-bold tracking-wider">
-              ONLINE PORT 3001
+              ONLINE ADMIN PORTAL
             </span>
           </div>
           

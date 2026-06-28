@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ChevronLeft, ClipboardCheck, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { getCurrentPortal, redirectToPortal } from '@/lib/routing';
 // Fetch functions will be used instead of dbService
 
 export default function ReturnPage() {
@@ -15,8 +16,8 @@ export default function ReturnPage() {
 
   useEffect(() => {
     try {
-      const port = window.location.port;
-      const tokenKey = port === '3000' ? 'dict-starlink-user-token' : 'dict-starlink-admin-token';
+      const currentPortal = getCurrentPortal();
+      const tokenKey = currentPortal === 'admin' ? 'dict-starlink-admin-token' : 'dict-starlink-user-token';
       const stored = localStorage.getItem(tokenKey);
       if (!stored) {
         window.location.href = '/login';
@@ -27,14 +28,14 @@ export default function ReturnPage() {
       setCurrentUser(user);
 
       if (user.role === 'Admin') {
-        if (port === '3001') {
+        if (currentPortal === 'admin') {
           router.push('/dashboard');
         } else {
-          window.location.href = 'http://localhost:3001/dashboard';
+          redirectToPortal('Admin');
         }
       } else {
-        if (port === '3001') {
-          window.location.href = 'http://localhost:3000/';
+        if (currentPortal === 'admin') {
+          redirectToPortal('User');
         } else {
           setAuthorized(true);
         }

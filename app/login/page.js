@@ -2,7 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { DashboardPage } from '../dashboard/page';
 import { Shield, Key, Mail, AlertCircle, Sparkles } from 'lucide-react';
+import { getCurrentPortal, redirectToPortal, getPortalUrls } from '@/lib/routing';
 
 
 export default function LoginPage() {
@@ -11,34 +13,33 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [port, setPort] = useState('3000');
+  const [portalUrls, setPortalUrls] = useState({ userUrl: '', adminUrl: '', isUnified: false });
+  const [currentPortal, setCurrentPortal] = useState('user');
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setPort(window.location.port || '3000');
-    }
+    setPortalUrls(getPortalUrls());
+    setCurrentPortal(getCurrentPortal());
   }, []);
 
-  // If already logged in, redirect based on role and port
+  // If already logged in, redirect based on role and portal
   useEffect(() => {
     try {
-      const port = window.location.port;
-  const tokenKey = port === '3000' ? 'dict-starlink-user-token' : 'dict-starlink-admin-token';
-  const stored = localStorage.getItem(tokenKey);
+      const activePortal = getCurrentPortal();
+      const tokenKey = activePortal === 'admin' ? 'dict-starlink-admin-token' : 'dict-starlink-user-token';
+      const stored = localStorage.getItem(tokenKey);
       if (stored) {
         const user = JSON.parse(stored);
-        const port = window.location.port;
         if (user.role === 'Admin') {
-          if (port === '3001') {
+          if (activePortal === 'admin') {
             router.push('/dashboard');
           } else {
-            window.location.href = 'http://localhost:3001/dashboard';
+            redirectToPortal('Admin');
           }
         } else {
-          if (port === '3000' || port === '') {
+          if (activePortal === 'user') {
             router.push('/');
           } else {
-            window.location.href = 'http://localhost:3000/';
+            redirectToPortal('User');
           }
         }
       }
@@ -67,16 +68,12 @@ export default function LoginPage() {
       if (user) {
         // Store session in localStorage
         localStorage.setItem(user.role === 'Admin' ? 'dict-starlink-admin-token' : 'dict-starlink-user-token', JSON.stringify(user));
-        
+
         // Dispatch event so other components (like Header) sync up immediately
         window.dispatchEvent(new Event('auth-changed'));
 
-        // Absolute cross-port redirects as required
-        if (user.role === 'Admin') {
-          window.location.href = 'http://localhost:3001/dashboard';
-        } else {
-          window.location.href = 'http://localhost:3000/';
-        }
+        // Dynamic redirects as required
+        redirectToPortal(user.role);
       } else {
         setError('Invalid email or password.');
       }
@@ -92,22 +89,22 @@ export default function LoginPage() {
     <div className="flex-1 w-full min-h-[calc(100vh-70px)] bg-radial from-slate-900 via-slate-950 to-black flex items-center justify-center p-6 relative overflow-hidden">
       {/* Decorative cyber grid background */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#0032a00d_1px,transparent_1px),linear-gradient(to_bottom,#0032a00d_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
-      
+
       {/* Light glow effects */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#0032A0]/10 rounded-full blur-3xl -z-10"></div>
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-red-600/5 rounded-full blur-3xl -z-10"></div>
 
       {/* Main card */}
       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-        
+
         {/* Left Side: Brand Visuals */}
         <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left text-white px-4">
-          
+
           {/* Logo badge in center */}
           <div className="w-44 h-44 md:w-52 md:h-52 relative mb-6 animate-[pulse_4s_infinite]">
             {/* Outer rotation line */}
             <div className="absolute inset-0 rounded-full border border-blue-500/20 border-dashed animate-[spin_60s_linear_infinite]"></div>
-            
+
             <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-[0_0_15px_rgba(0,50,160,0.3)]">
               <circle cx="50" cy="50" r="46" fill="#030712" stroke="#0032A0" strokeWidth="1.5" />
               <g clipPath="url(#login-logo-clip)">
@@ -117,19 +114,19 @@ export default function LoginPage() {
                 <circle cx="50" cy="50" r="41" fill="#0f172a" />
                 <path d="M 50 50 L 91 50 A 41 41 0 0 0 50 9 Z" fill="#0032A0" opacity="0.8" />
                 <path d="M 50 50 L 91 50 A 41 41 0 0 1 20 77 Z" fill="#CE1126" opacity="0.8" />
-                
+
                 {/* Micro tech grid */}
                 <circle cx="50" cy="50" r="35" fill="none" stroke="#334155" strokeWidth="0.5" strokeDasharray="3 3" />
                 <circle cx="50" cy="50" r="28" fill="none" stroke="#334155" strokeWidth="0.5" strokeDasharray="3 3" />
                 <circle cx="50" cy="50" r="21" fill="none" stroke="#334155" strokeWidth="0.5" strokeDasharray="3 3" />
-                
+
                 {/* Gold geometric maps */}
                 <polygon points="45,18 49,20 46,28 41,30 43,40 47,43 53,38 51,30 47,26 48,18" fill="#EAB308" />
                 <polygon points="53,46 57,45 59,50 55,53 51,52 49,48" fill="#EAB308" />
                 <polygon points="57,49 61,48 63,52 59,55 56,52" fill="#EAB308" />
                 <polygon points="53,56 63,56 65,66 57,67 51,63 49,58" fill="#EAB308" />
                 <polygon points="35,42 39,46 34,53 31,51" fill="#EAB308" />
-                
+
                 {/* Cyber network */}
                 <g stroke="#ffffff" strokeWidth="0.75" opacity="0.9">
                   <line x1="45" y1="23" x2="43" y2="36" />
@@ -139,7 +136,7 @@ export default function LoginPage() {
                   <line x1="56" y1="60" x2="50" y2="62" />
                   <line x1="43" y1="36" x2="35" y2="48" />
                   <line x1="48" y1="42" x2="59" y2="52" />
-                  
+
                   <circle cx="45" cy="23" r="1.5" fill="#ffffff" />
                   <circle cx="43" cy="36" r="1.5" fill="#ffffff" />
                   <circle cx="48" cy="42" r="1.5" fill="#ffffff" />
@@ -154,13 +151,13 @@ export default function LoginPage() {
               {/* Binary and Year Text paths */}
               <path id="loginPathTop" d="M 12 50 A 38 38 0 0 1 88 50" fill="none" />
               <path id="loginPathBottom" d="M 88 50 A 38 38 0 0 1 12 50" fill="none" />
-              
+
               <text fontFamily="monospace" fontSize="4.2" fontWeight="bold" fill="#38bdf8">
                 <textPath href="#loginPathTop" startOffset="50%" textAnchor="middle">
                   01000100 01001001 01000011 01010100
                 </textPath>
               </text>
-              
+
               <text fontFamily="sans-serif" fontSize="4.5" fontWeight="bold" fill="#38bdf8">
                 <textPath href="#loginPathBottom" startOffset="50%" textAnchor="middle">
                   • 2016 •
@@ -184,7 +181,7 @@ export default function LoginPage() {
         {/* Right Side: Login Form */}
         <div className="lg:col-span-5">
           <div className="bg-slate-900/60 backdrop-blur-md border border-slate-800 rounded-[32px] p-8 md:p-10 shadow-2xl relative">
-            
+
             {/* Header info inside card */}
             <div className="mb-6 flex justify-between items-center">
               <span className="text-xs uppercase font-extrabold tracking-widest text-slate-400">Security Gate</span>
@@ -198,7 +195,7 @@ export default function LoginPage() {
             <p className="text-xs text-slate-400 mb-6">Enter your credentials to enter the satellite network</p>
 
             <form onSubmit={handleLogin} className="flex flex-col gap-4">
-              
+
               {/* Email Input */}
               <div className="flex flex-col gap-1.5">
                 <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Office/Admin Email</label>
@@ -262,27 +259,29 @@ export default function LoginPage() {
 
 
           </div>
-          
+
           {/* Portal Switcher */}
-          <div className="mt-4 text-center">
-            {port === '3001' ? (
-              <a 
-                href="http://localhost:3000/login" 
-                id="portal-switcher-to-user"
-                className="inline-flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-white transition-colors uppercase tracking-wider py-2 px-4 bg-slate-900/40 hover:bg-slate-900/80 border border-slate-800 rounded-xl"
-              >
-                Switch to User Portal
-              </a>
-            ) : (
-              <a 
-                href="http://localhost:3001/login" 
-                id="portal-switcher-to-admin"
-                className="inline-flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-white transition-colors uppercase tracking-wider py-2 px-4 bg-slate-900/40 hover:bg-slate-900/80 border border-slate-800 rounded-xl"
-              >
-                Switch to Admin Portal
-              </a>
-            )}
-          </div>
+          {!portalUrls.isUnified && (
+            <div className="mt-4 text-center">
+              {currentPortal === 'admin' ? (
+                <a
+                  href={`${portalUrls.userUrl}/login`}
+                  id="portal-switcher-to-user"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-white transition-colors uppercase tracking-wider py-2 px-4 bg-slate-900/40 hover:bg-slate-900/80 border border-slate-800 rounded-xl"
+                >
+                  Switch to User Portal
+                </a>
+              ) : (
+                <a
+                  href={`${portalUrls.adminUrl}/login`}
+                  id="portal-switcher-to-admin"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-white transition-colors uppercase tracking-wider py-2 px-4 bg-slate-900/40 hover:bg-slate-900/80 border border-slate-800 rounded-xl"
+                >
+                  Switch to Admin Portal
+                </a>
+              )}
+            </div>
+          )}
         </div>
 
       </div>
